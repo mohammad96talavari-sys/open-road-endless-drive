@@ -51,6 +51,11 @@ jobs:
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
+          export/android/adb = "/usr/bin/adb"
+          export/android/jarsigner = "/usr/bin/jarsigner"
+          export/android/force_system_user = false
+          export/android/timestamping_authority_url = ""
+          export/android/shutdown_adb_on_exit = true
           EOF
 
       - name: Import and validate project
