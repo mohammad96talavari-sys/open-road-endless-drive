@@ -1,0 +1,26 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Export debug APK
+        run: |
+          mkdir -p build
+          godot --headless --verbose --path . --export-debug "Android" build/open-road-endless-drive.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-road-android-apk
+          path: build/open-road-endless-drive.apk
+          if-no-files-found: error
+          retention-days: 14
