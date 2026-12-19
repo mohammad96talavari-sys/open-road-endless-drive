@@ -30,7 +30,9 @@ jobs:
           export ANDROID_SDK_ROOT=/usr/lib/android-sdk
           SDKMANAGER="$(find /usr/lib/android-sdk/cmdline-tools -name sdkmanager -type f | head -n 1)"
           test -x "$SDKMANAGER"
+          set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          set -o pipefail
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           ls -la "$ANDROID_HOME/platform-tools/adb" "$ANDROID_HOME/build-tools/34.0.0/aapt"
 
