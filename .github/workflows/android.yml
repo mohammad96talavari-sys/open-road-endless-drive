@@ -85,7 +85,7 @@ jobs:
           install -D "$HOME/.android/debug.keystore" "$GODOT_ANDROID_KEYSTORE_DEBUG_PATH"
           godot --headless --verbose --path . --export-debug "Android" build/open-road-endless-drive.apk
           test -s build/open-road-endless-drive.apk
-          file build/open-road-endless-drive.apk
+          ls -lh build/open-road-endless-drive.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
